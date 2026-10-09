@@ -249,10 +249,17 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {}
+    },
+    "pp_reviews": {
+      "type": "pp-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
     }
   },
   "order": [
     "main",
+    "pp_reviews",
     "formula_highlights",
     "ingredient_spotlight",
     "nutrition_label",
