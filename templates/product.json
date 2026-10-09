@@ -1,0 +1,268 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Full ingredient details"
+          }
+        },
+        "1": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Delivery and returns"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1"
+      ]
+    },
+    "formula_highlights": {
+      "type": "formula-highlights",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "highlight"
+        },
+        "1": {
+          "type": "highlight"
+        },
+        "2": {
+          "type": "highlight"
+        },
+        "3": {
+          "type": "highlight"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "ingredient_spotlight": {
+      "type": "ingredient-spotlight",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "ingredient"
+        },
+        "1": {
+          "type": "ingredient"
+        },
+        "2": {
+          "type": "ingredient"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "nutrition_label": {
+      "type": "nutrition-label",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "nutrient"
+        },
+        "1": {
+          "type": "nutrient"
+        },
+        "2": {
+          "type": "nutrient"
+        },
+        "3": {
+          "type": "nutrient"
+        },
+        "4": {
+          "type": "nutrient"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "preparation_guide": {
+      "type": "preparation-guide",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "step"
+        },
+        "1": {
+          "type": "step"
+        },
+        "2": {
+          "type": "step"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "allergen_disclosure": {
+      "type": "allergen-disclosure",
+      "settings": {}
+    },
+    "daily_ritual": {
+      "type": "daily-ritual",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "moment",
+          "settings": {
+            "time": "MORNING",
+            "title": "Start with intention"
+          }
+        },
+        "1": {
+          "type": "moment",
+          "settings": {
+            "time": "MIDDAY",
+            "title": "Make a little room"
+          }
+        },
+        "2": {
+          "type": "moment",
+          "settings": {
+            "time": "EVENING",
+            "title": "Find your wind-down"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "quality_documents": {
+      "type": "quality-documents",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "document"
+        },
+        "1": {
+          "type": "document"
+        },
+        "2": {
+          "type": "document"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "video_reviews": {
+      "type": "video-reviews",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "review",
+          "settings": {
+            "fallback": "nourish-smoothie"
+          }
+        },
+        "1": {
+          "type": "review",
+          "settings": {
+            "fallback": "nourish-drink"
+          }
+        },
+        "2": {
+          "type": "review",
+          "settings": {
+            "fallback": "nourish-breakfast"
+          }
+        },
+        "3": {
+          "type": "review",
+          "settings": {
+            "fallback": "nourish-ingredients"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I read the ingredient list?"
+          }
+        },
+        "1": {
+          "type": "question",
+          "settings": {
+            "question": "How should I prepare and store this product?"
+          }
+        },
+        "2": {
+          "type": "question",
+          "settings": {
+            "question": "What are the delivery options?"
+          }
+        },
+        "3": {
+          "type": "question",
+          "settings": {
+            "question": "How do returns work?"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "product_recommendations": {
+      "type": "product-recommendations",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "formula_highlights",
+    "ingredient_spotlight",
+    "nutrition_label",
+    "preparation_guide",
+    "allergen_disclosure",
+    "daily_ritual",
+    "quality_documents",
+    "video_reviews",
+    "faq",
+    "product_recommendations",
+    "newsletter"
+  ]
+}

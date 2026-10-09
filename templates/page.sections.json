@@ -1,0 +1,504 @@
+{
+  "sections": {
+    "video_reviews": {
+      "type": "video-reviews",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "review",
+          "settings": {
+            "fallback": "nourish-smoothie"
+          }
+        },
+        "1": {
+          "type": "review",
+          "settings": {
+            "fallback": "nourish-drink"
+          }
+        },
+        "2": {
+          "type": "review",
+          "settings": {
+            "fallback": "nourish-breakfast"
+          }
+        },
+        "3": {
+          "type": "review",
+          "settings": {
+            "fallback": "nourish-ingredients"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "multirow": {
+      "type": "multirow",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "row",
+          "settings": {
+            "heading": "Designed around your day.",
+            "fallback": "nourish-powder"
+          }
+        },
+        "1": {
+          "type": "row",
+          "settings": {
+            "heading": "The details make the difference.",
+            "fallback": "nourish-smoothie"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1"
+      ]
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "column",
+          "settings": {
+            "heading": "Made for your routine.",
+            "fallback": "nourish-smoothie"
+          }
+        },
+        "1": {
+          "type": "column",
+          "settings": {
+            "heading": "Practical by design.",
+            "fallback": "nourish-capsules"
+          }
+        },
+        "2": {
+          "type": "column",
+          "settings": {
+            "heading": "Easy to make yours.",
+            "fallback": "nourish-leaves"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "settings": {}
+    },
+    "comparison": {
+      "type": "comparison",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "row"
+        },
+        "1": {
+          "type": "row"
+        },
+        "2": {
+          "type": "row"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "video_demo": {
+      "type": "video-demo",
+      "settings": {}
+    },
+    "bundle_products": {
+      "type": "bundle-products",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "bundle"
+        },
+        "1": {
+          "type": "bundle"
+        },
+        "2": {
+          "type": "bundle"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "step",
+          "settings": {
+            "title": "Find your upgrade",
+            "text": "<p>Explore products built around your everyday needs.</p>"
+          }
+        },
+        "1": {
+          "type": "step",
+          "settings": {
+            "title": "Make it yours",
+            "text": "<p>Check the details and choose the option that fits.</p>"
+          }
+        },
+        "2": {
+          "type": "step",
+          "settings": {
+            "title": "Checkout securely",
+            "text": "<p>Review available delivery and payment options at checkout.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "specifications": {
+      "type": "specifications",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "spec",
+          "settings": {
+            "label": "Serving size"
+          }
+        },
+        "1": {
+          "type": "spec",
+          "settings": {
+            "label": "Ingredient details"
+          }
+        },
+        "2": {
+          "type": "spec",
+          "settings": {
+            "label": "Label information"
+          }
+        },
+        "3": {
+          "type": "spec",
+          "settings": {
+            "label": "Pack contents"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "delivery_returns": {
+      "type": "delivery-returns",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "detail",
+          "settings": {
+            "title": "Processing and dispatch"
+          }
+        },
+        "1": {
+          "type": "detail",
+          "settings": {
+            "title": "Delivery and tracking"
+          }
+        },
+        "2": {
+          "type": "detail",
+          "settings": {
+            "title": "Returns and support"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "guarantee": {
+      "type": "guarantee",
+      "settings": {}
+    },
+    "shoppable_lookbook": {
+      "type": "shoppable-lookbook",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "look",
+          "settings": {
+            "heading": "A more considered daily ritual.",
+            "fallback": "nourish-drink"
+          }
+        }
+      },
+      "block_order": [
+        "0"
+      ]
+    },
+    "customer_quotes": {
+      "type": "customer-quotes",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "quote"
+        },
+        "1": {
+          "type": "quote"
+        },
+        "2": {
+          "type": "quote"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "product_finder": {
+      "type": "product-finder",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "answer",
+          "settings": {
+            "label": "My morning routine"
+          }
+        },
+        "1": {
+          "type": "answer",
+          "settings": {
+            "label": "Movement and hydration"
+          }
+        },
+        "2": {
+          "type": "answer",
+          "settings": {
+            "label": "My evening routine"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "collection_tabs": {
+      "type": "collection-tabs",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "collection",
+          "settings": {
+            "label": "Workday"
+          }
+        },
+        "1": {
+          "type": "collection",
+          "settings": {
+            "label": "Home"
+          }
+        },
+        "2": {
+          "type": "collection",
+          "settings": {
+            "label": "Wellness"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "product_hotspots": {
+      "type": "product-hotspots",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "product",
+          "settings": {
+            "x": 25,
+            "y": 40
+          }
+        },
+        "1": {
+          "type": "product",
+          "settings": {
+            "x": 65,
+            "y": 65
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1"
+      ]
+    },
+    "information_tabs": {
+      "type": "information-tabs",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "detail",
+          "settings": {
+            "title": "Using your product"
+          }
+        },
+        "1": {
+          "type": "detail",
+          "settings": {
+            "title": "Care and maintenance"
+          }
+        },
+        "2": {
+          "type": "detail",
+          "settings": {
+            "title": "Delivery and returns"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "image_gallery": {
+      "type": "image-gallery",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "image"
+        },
+        "1": {
+          "type": "image"
+        },
+        "2": {
+          "type": "image"
+        },
+        "3": {
+          "type": "image"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "journal_stories": {
+      "type": "journal-stories",
+      "settings": {}
+    },
+    "payment_policies": {
+      "type": "payment-policies",
+      "settings": {}
+    },
+    "brand_logos": {
+      "type": "brand-logos",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "logo"
+        },
+        "1": {
+          "type": "logo"
+        },
+        "2": {
+          "type": "logo"
+        },
+        "3": {
+          "type": "logo"
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "support_hub": {
+      "type": "support-hub",
+      "settings": {},
+      "blocks": {
+        "0": {
+          "type": "channel",
+          "settings": {
+            "title": "Product questions",
+            "icon": "search"
+          }
+        },
+        "1": {
+          "type": "channel",
+          "settings": {
+            "title": "Order support",
+            "icon": "bag"
+          }
+        },
+        "2": {
+          "type": "channel",
+          "settings": {
+            "title": "Talk to our team",
+            "icon": "account"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2"
+      ]
+    }
+  },
+  "order": [
+    "video_reviews",
+    "multirow",
+    "multicolumn",
+    "image_with_text",
+    "comparison",
+    "video_demo",
+    "bundle_products",
+    "how_it_works",
+    "specifications",
+    "delivery_returns",
+    "guarantee",
+    "shoppable_lookbook",
+    "customer_quotes",
+    "product_finder",
+    "collection_tabs",
+    "product_hotspots",
+    "information_tabs",
+    "image_gallery",
+    "journal_stories",
+    "payment_policies",
+    "brand_logos",
+    "support_hub"
+  ]
+}

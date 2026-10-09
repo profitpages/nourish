@@ -1,0 +1,25 @@
+{
+  "current": {
+    "brand_name": "Nourish & Co.",
+    "color_background": "#fbf8ef",
+    "color_text": "#193d30",
+    "color_accent": "#a64f32",
+    "color_surface": "#eaf0e4",
+    "color_border": "#d7dcd1",
+    "shipping_progress": false,
+    "shipping_threshold": 3500,
+    "shipping_currency": "INR",
+    "shipping_country": "IN",
+    "shipping_qualified": "Free shipping threshold reached. Eligibility confirmed at checkout."
+  },
+  "presets": {
+    "Nourish": {
+      "color_background": "#fbf8ef",
+      "color_text": "#193d30",
+      "color_accent": "#a64f32",
+      "color_surface": "#eaf0e4",
+      "color_border": "#d7dcd1",
+      "brand_name": "Nourish & Co."
+    }
+  }
+}

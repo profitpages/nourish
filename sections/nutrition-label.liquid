@@ -1,0 +1,168 @@
+{% assign filled = 0 %}{% for block in section.blocks %}{% if block.settings.name != blank %}{% assign filled = filled | plus: 1 %}{% endif %}{% endfor %}{% if filled > 0 or request.design_mode %}
+<section class="nova-module module-{{ section.settings.palette }} wellness-section" style="--module-top:{{ section.settings.padding_top }}px;--module-bottom:{{ section.settings.padding_bottom }}px"><div class="container"><div class="nutrition-layout"><div><div class="module-heading"><span class="eyebrow">{{ section.settings.eyebrow | escape }}</span><h2>{{ section.settings.heading | escape }}</h2><div class="rte module-intro">{{ section.settings.intro }}</div></div>{% if section.settings.label_image != blank %}<a href="{{ section.settings.label_image | image_url: width: 2000 }}" class="label-image" aria-label="View full product label">{{ section.settings.label_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: 'Product label' }}</a>{% endif %}<div class="rte">{{ section.settings.context }}</div></div><div class="nutrition-sheet"><h3>{{ section.settings.title | escape }}</h3>{% if section.settings.serving != blank %}<p>{{ section.settings.serving | escape }}</p>{% endif %}{% if section.settings.container != blank %}<p>{{ section.settings.container | escape }}</p>{% endif %}<table><caption class="visually-hidden">{{ section.settings.title | escape }}</caption><thead><tr><th scope="col">{{ section.settings.nutrient_label | escape }}</th><th scope="col">{{ section.settings.amount_label | escape }}</th><th scope="col">{{ section.settings.reference_label | escape }}</th></tr></thead><tbody>{% for block in section.blocks %}{% if block.settings.name != blank or request.design_mode %}<tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.name | escape }}</th><td>{{ block.settings.amount | escape }}</td><td>{{ block.settings.reference | escape }}</td></tr>{% endif %}{% endfor %}</tbody></table><div class="rte nutrition-footnote">{{ section.settings.footnote }}</div></div></div></div></section>
+{% endif %}
+{% schema %}
+{
+  "name": "Nutrition label",
+  "settings": [
+    {
+      "type": "select",
+      "id": "palette",
+      "label": "Palette",
+      "options": [
+        {
+          "value": "paper",
+          "label": "Warm cream"
+        },
+        {
+          "value": "stone",
+          "label": "Soft sage"
+        },
+        {
+          "value": "ink",
+          "label": "Forest green"
+        }
+      ],
+      "default": "paper"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE DETAILS MATTER"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Read the label. Know your serving."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Label title",
+      "default": "Product label details"
+    },
+    {
+      "type": "text",
+      "id": "serving",
+      "label": "Serving size"
+    },
+    {
+      "type": "text",
+      "id": "container",
+      "label": "Servings per container"
+    },
+    {
+      "type": "text",
+      "id": "nutrient_label",
+      "label": "First column",
+      "default": "Nutrient / ingredient"
+    },
+    {
+      "type": "text",
+      "id": "amount_label",
+      "label": "Second column",
+      "default": "Per serving"
+    },
+    {
+      "type": "text",
+      "id": "reference_label",
+      "label": "Third column",
+      "default": "Reference value"
+    },
+    {
+      "type": "image_picker",
+      "id": "label_image",
+      "label": "Actual packaging label"
+    },
+    {
+      "type": "richtext",
+      "id": "context",
+      "label": "Label context / source"
+    },
+    {
+      "type": "richtext",
+      "id": "footnote",
+      "label": "Approved label footnote"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nutrition label",
+      "blocks": [
+        {
+          "type": "nutrient"
+        },
+        {
+          "type": "nutrient"
+        },
+        {
+          "type": "nutrient"
+        },
+        {
+          "type": "nutrient"
+        },
+        {
+          "type": "nutrient"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "nutrient",
+      "name": "Label row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nutrient / ingredient"
+        },
+        {
+          "type": "text",
+          "id": "amount",
+          "label": "Amount with units"
+        },
+        {
+          "type": "text",
+          "id": "reference",
+          "label": "Reference value / daily value"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 30
+}
+{% endschema %}

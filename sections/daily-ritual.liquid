@@ -1,0 +1,135 @@
+{% assign filled = 0 %}{% for block in section.blocks %}{% if block.settings.text != blank or block.settings.product != blank %}{% assign filled = filled | plus: 1 %}{% endif %}{% endfor %}{% if filled > 0 or request.design_mode %}
+<section class="nova-module module-{{ section.settings.palette }} wellness-section" style="--module-top:{{ section.settings.padding_top }}px;--module-bottom:{{ section.settings.padding_bottom }}px"><div class="container"><div class="module-heading"><span class="eyebrow">{{ section.settings.eyebrow | escape }}</span><h2>{{ section.settings.heading | escape }}</h2><div class="rte module-intro">{{ section.settings.intro }}</div></div><ol class="ritual-timeline">{% for block in section.blocks %}{% if block.settings.text != blank or block.settings.product != blank or request.design_mode %}<li {{ block.shopify_attributes }}><span class="ritual-index">0{{ forloop.index }}</span><span class="eyebrow">{{ block.settings.time | escape }}</span><h3>{{ block.settings.title | escape }}</h3><div class="rte">{{ block.settings.text }}</div>{% if block.settings.product != blank %}<a class="ritual-product" href="{{ block.settings.product.url }}">{% if block.settings.product.featured_image %}{{ block.settings.product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy' }}{% endif %}<span>{{ block.settings.product.title | escape }}<small>{% render 'price', item: block.settings.product %}</small></span><span aria-hidden="true">↗</span></a>{% endif %}</li>{% endif %}{% endfor %}</ol>{% if section.settings.note != blank %}<div class="rte module-footnote">{{ section.settings.note }}</div>{% endif %}</div></section>
+{% endif %}
+{% schema %}
+{
+  "name": "Daily ritual timeline",
+  "settings": [
+    {
+      "type": "select",
+      "id": "palette",
+      "label": "Palette",
+      "options": [
+        {
+          "value": "paper",
+          "label": "Warm cream"
+        },
+        {
+          "value": "stone",
+          "label": "Soft sage"
+        },
+        {
+          "value": "ink",
+          "label": "Forest green"
+        }
+      ],
+      "default": "paper"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "BUILD YOUR RHYTHM"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Small rituals. Room for real life."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Routine / direction note"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Daily ritual timeline",
+      "blocks": [
+        {
+          "type": "moment",
+          "settings": {
+            "time": "MORNING",
+            "title": "Start with intention"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "time": "MIDDAY",
+            "title": "Make a little room"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "time": "EVENING",
+            "title": "Find your wind-down"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "moment",
+      "name": "Routine moment",
+      "settings": [
+        {
+          "type": "text",
+          "id": "time",
+          "label": "Time / moment label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Approved routine description"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Optional product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

@@ -1,0 +1,141 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign display_allocation = current_variant.selected_selling_plan_allocation %}{% if display_allocation == blank and current_variant.requires_selling_plan %}{% assign display_allocation = current_variant.selling_plan_allocations.first %}{% endif %}{% assign display_price = current_variant.price %}{% if display_allocation != blank %}{% assign display_price = display_allocation.price %}{% endif %}
+<div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ collection.url | default: routes.all_products_collection_url }}">{{ collection.title | default: 'Shop all' | escape }}</a><span aria-hidden="true">/</span><span>{{ product.title | escape }}</span></nav>
+<section class="product-layout" data-product-section data-show-inventory="{{ section.settings.show_inventory }}" data-inventory-threshold="{{ section.settings.inventory_threshold }}" data-nourish-product><div><div class="product-gallery" aria-label="Product gallery">
+{% for media in product.media %}<div class="gallery-item" data-nourish-media id="Media-{{ section.id }}-{{ media.id }}" data-media-id="{{ media.id }}">{% case media.media_type %}{% when 'image' %}<a class="gallery-zoom" href="{{ media | image_url: width: 2400 }}" data-image-zoom aria-label="Enlarge {{ media.alt | default: product.title | escape }}">{% if forloop.first %}{{ media | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500,800,1100,1600', sizes: '(min-width: 750px) 55vw, 100vw' }}{% else %}{{ media | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,650,900,1200', sizes: '(min-width: 750px) 28vw, 46vw' }}{% endif %}</a>{% when 'video' %}{{ media | video_tag: controls: true, preload: 'metadata', image_size: '1100x' }}{% when 'external_video' %}{{ media | external_video_tag }}{% when 'model' %}{{ media | model_viewer_tag: reveal: 'interaction', toggleable: true }}{% endcase %}</div>{% else %}<div class="gallery-item" data-nourish-media>{{ 'product-1' | placeholder_svg_tag }}</div>{% endfor %}</div>{% if product.media.size > 1 %}<nav class="product-thumbnails" aria-label="Product images">{% for media in product.media %}<a href="#Media-{{ section.id }}-{{ media.id }}" data-media-target="{{ media.id }}" aria-label="Show media {{ forloop.index }}: {{ media.alt | default: product.title | escape }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: media.alt }}</a>{% endfor %}</nav>{% endif %}{% if product.media.size > 1 %}<p class="gallery-hint">Swipe to explore the details →</p>{% endif %}</div>
+<div class="product-info"><span class="eyebrow">{{ section.settings.eyebrow | escape }}</span><h1>{{ product.title | escape }}</h1><div class="pdp-price" aria-live="polite"><span data-price>{{ display_price | money }}</span><s data-compare{% unless current_variant.compare_at_price > current_variant.price and display_allocation == blank %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s><span class="saving-badge" data-savings{% unless current_variant.compare_at_price > current_variant.price and display_allocation == blank %} hidden{% endunless %}>Save {{ current_variant.compare_at_price | minus: current_variant.price | money }}</span></div>
+{% render 'rating', rating_product: product %}<p class="stock-status" data-stock-status>{% if current_variant.available %}Available{% else %}Sold out{% endif %}</p>{% if section.settings.show_inventory and current_variant.inventory_management != blank and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= section.settings.inventory_threshold %}<p class="inventory-note" data-inventory>Only {{ current_variant.inventory_quantity }} available</p>{% else %}<p class="inventory-note" data-inventory hidden></p>{% endif %}<div class="rte">{% if section.settings.summary != blank %}{{ section.settings.summary }}{% else %}<p>{{ product.description | replace: '</p>', ' ' | replace: '</li>', ' ' | strip_html | strip | truncate: 180 }}</p>{% endif %}</div>
+{% if section.settings.serving != blank or section.settings.servings != blank or section.settings.format != blank %}<dl class="product-label-facts">{% if section.settings.serving != blank %}<div><dt>Serving size</dt><dd>{{ section.settings.serving | escape }}</dd></div>{% endif %}{% if section.settings.servings != blank %}<div><dt>Servings</dt><dd>{{ section.settings.servings | escape }}</dd></div>{% endif %}{% if section.settings.format != blank %}<div><dt>Format</dt><dd>{{ section.settings.format | escape }}</dd></div>{% endif %}</dl>{% endif %}
+{% assign product_form_id = 'ProductForm-' | append: section.id %}{% form 'product', product, id: product_form_id, class: 'product-form', data-add-form: '' %}
+<label class="no-js-only" for="Variants-{{ section.id }}">Choose an option</label><select class="variant-select no-js-only" name="id" id="Variants-{{ section.id }}" data-variant-select>{% for variant in product.variants %}<option value="{{ variant.id }}"{% if variant.id == current_variant.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }} — {{ variant.price | money }}{% unless variant.available %} — Sold out{% endunless %}</option>{% endfor %}</select>
+{% unless product.has_only_default_variant %}<div class="js-only" data-options>{% for option in product.options_with_values %}<fieldset class="option-group" data-option-position="{{ option.position }}"><legend>{{ option.name | escape }}: <span data-option-name>{{ option.selected_value | escape }}</span></legend><div class="option-values">{% for value in option.values %}<div><input type="radio" id="Option-{{ section.id }}-{{ option.position }}-{{ forloop.index }}" name="option-{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}><label for="Option-{{ section.id }}-{{ option.position }}-{{ forloop.index }}">{{ value | escape }}</label></div>{% endfor %}</div></fieldset>{% endfor %}</div>{% endunless %}
+{% if section.settings.size_page != blank %}<a class="text-link" href="{{ section.settings.size_page.url }}">Ingredient guide</a>{% endif %}
+{% if section.settings.fit != blank %}<p class="product-meta">{{ section.settings.fit | escape }}</p>{% endif %}
+{% if product.selling_plan_groups.size > 0 %}<div class="purchase-options"><label for="Plan-{{ section.id }}">Purchase options</label><select name="selling_plan" id="Plan-{{ section.id }}" data-selling-plan{% if current_variant.requires_selling_plan %} required{% endif %}>{% unless current_variant.requires_selling_plan %}<option value="">One-time purchase — {{ current_variant.price | money }}</option>{% endunless %}{% for allocation in current_variant.selling_plan_allocations %}<option value="{{ allocation.selling_plan.id }}"{% if allocation.selling_plan.selected %} selected{% elsif current_variant.requires_selling_plan and forloop.first %} selected{% endif %}>{{ allocation.selling_plan.name | escape }} — {{ allocation.price | money }}</option>{% endfor %}</select><div data-plan-details aria-live="polite">{% for allocation in current_variant.selling_plan_allocations %}{% if allocation.selling_plan.selected or current_variant.requires_selling_plan and forloop.first %}<p>{{ allocation.selling_plan.description | strip_html | escape }}</p><p>{{ allocation.checkout_charge_amount | money }} due at checkout per unit; {{ allocation.per_delivery_price | money }} per delivery.{% if allocation.remaining_balance_charge_amount > 0 %} {{ allocation.remaining_balance_charge_amount | money }} remaining balance per unit.{% endif %}</p>{% endif %}{% endfor %}</div>{% if section.settings.subscription_page != blank %}<a class="text-link" href="{{ section.settings.subscription_page.url }}">Subscription terms</a>{% endif %}</div>{% endif %}
+<div class="purchase-row"><div class="quantity" data-quantity><button type="button" data-quantity-change="-1" aria-label="Decrease quantity">−</button><label class="visually-hidden" for="Quantity-{{ section.id }}">Quantity</label><input id="Quantity-{{ section.id }}" type="number" name="quantity" min="{{ current_variant.quantity_rule.min | default: 1 }}" step="{{ current_variant.quantity_rule.increment | default: 1 }}"{% if current_variant.quantity_rule.max != nil %} max="{{ current_variant.quantity_rule.max }}"{% endif %} value="{{ current_variant.quantity_rule.min | default: 1 }}"><button type="button" data-quantity-change="1" aria-label="Increase quantity">+</button></div><button class="btn" type="submit" data-add-button{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button></div><p class="form-error" role="alert" data-form-error hidden></p>
+{% if form.errors %}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+{% if section.settings.express_checkout %}<div class="express-payment">{{ form | payment_button }}</div>{% endif %}{% endform %}
+{% if section.settings.allergen_note != blank %}<div class="purchase-label-note"><strong>Check the label</strong><p>{{ section.settings.allergen_note | escape }}</p></div>{% endif %}{% if section.settings.delivery_note != blank %}<p class="delivery-note">{{ section.settings.delivery_note | escape }}{% if shop.shipping_policy.body != blank %} <a href="{{ shop.shipping_policy.url }}">Delivery details ↗</a>{% endif %}</p>{% endif %}<p class="tax-note">{% if cart.taxes_included %}Taxes included.{% else %}Taxes calculated at checkout.{% endif %}{% if shop.shipping_policy.body != blank %} <a href="{{ shop.shipping_policy.url }}">Shipping</a> calculated at checkout.{% else %} Shipping calculated at checkout.{% endif %}</p>
+<div class="pdp-accordion">{% if product.description != blank %}<details id="ProductDetails-{{ section.id }}"><summary>Full product details</summary><div class="rte">{{ product.description }}</div></details>{% endif %}{% for block in section.blocks %}{% case block.type %}{% when 'accordion' %}{% if block.settings.content != blank or block.settings.page != blank %}<details {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}><summary>{{ block.settings.heading | escape }}</summary><div class="rte">{{ block.settings.page.content | default: block.settings.content }}</div></details>{% endif %}{% when '@app' %}<div class="app-block" {{ block.shopify_attributes }}>{% render block %}</div>{% endcase %}{% endfor %}</div>
+</div></section>
+<script type="application/json" data-plan-data>{% raw %}{ {% endraw %}{% for variant in product.variants %}"{{ variant.id }}":{"required":{{ variant.requires_selling_plan | default: false | json }},"available":{{ variant.available | json }},"price":{{ variant.price | money | json }},"compare":{{ variant.compare_at_price | money | json }},"onSale":{% if variant.compare_at_price > variant.price %}true{% else %}false{% endif %},"savings":{{ variant.compare_at_price | minus: variant.price | money | json }},"media":{{ variant.featured_media.id | json }},"plans":[{% for allocation in variant.selling_plan_allocations %}{"id":{{ allocation.selling_plan.id | json }},"name":{{ allocation.selling_plan.name | json }},"description":{{ allocation.selling_plan.description | strip_html | json }},"price":{{ allocation.price | money | json }},"checkout":{{ allocation.checkout_charge_amount | money | json }},"delivery":{{ allocation.per_delivery_price | money | json }},"remaining":{% if allocation.remaining_balance_charge_amount > 0 %}{{ allocation.remaining_balance_charge_amount | money | json }}{% else %}null{% endif %},"recurring":{{ allocation.selling_plan.recurring_deliveries | json }},"adjustments":[{% for adjustment in allocation.price_adjustments %}{"price":{{ adjustment.price | money | json }},"position":{{ adjustment.position | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}{% raw %} }{% endraw %}</script>
+<script type="application/json" data-variant-data>[
+{% for variant in product.variants %}{"id":{{ variant.id | json }},"options":{{ variant.options | json }},"available":{{ variant.available | json }},"price":{{ variant.price | money | json }},"compare":{{ variant.compare_at_price | money | json }},"onSale":{% if variant.compare_at_price > variant.price %}true{% else %}false{% endif %},"mediaId":{{ variant.featured_media.id | json }},"savings":{{ variant.compare_at_price | minus: variant.price | money | json }},"inventoryTracked":{{ variant.inventory_management | json }},"inventoryPolicy":{{ variant.inventory_policy | json }},"inventory":{{ variant.inventory_quantity | json }},"quantityRule":{"min":{{ variant.quantity_rule.min | default: 1 | json }},"increment":{{ variant.quantity_rule.increment | default: 1 | json }},"max":{{ variant.quantity_rule.max | json }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+]</script>{% if section.settings.sticky_cart %}<div class="sticky-purchase js-only" data-sticky-purchase hidden><div><strong>{{ product.title | escape }}</strong><span data-sticky-price>{{ display_price | money }}</span><small data-sticky-option>{{ current_variant.title | escape }}</small></div><button class="btn" type="submit" form="{{ product_form_id }}" data-sticky-add{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button></div>{% endif %}</div>
+<dialog id="ImageDialog-{{ section.id }}" class="dialog dialog-image" aria-label="Enlarged product image"><div class="dialog-head"><span>Product details</span><button type="button" class="icon-btn" data-close aria-label="Close image">{% render 'icon', name: 'close' %}</button></div><img src="{{ product.featured_image | image_url: width: 2400 }}" alt="{{ product.title | escape }}" width="1600" height="2000" loading="lazy" data-zoom-image></dialog>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "NOURISH & CO. / DAILY ESSENTIALS"
+    },
+    {
+      "type": "richtext",
+      "id": "summary",
+      "label": "Short product benefits / summary",
+      "info": "Connect a product metafield for product-specific copy. If blank, the product description is shortened above the purchase controls; full details remain available below."
+    },
+    {
+      "type": "text",
+      "id": "fit",
+      "label": "Serving or format note"
+    },
+    {
+      "type": "page",
+      "id": "size_page",
+      "label": "Ingredient information page"
+    },
+    {
+      "type": "text",
+      "id": "delivery_note",
+      "label": "Approved delivery estimate",
+      "info": "Use product-specific dynamic sources where suppliers differ."
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_cart",
+      "label": "Sticky add to cart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "express_checkout",
+      "label": "Show Shopify accelerated checkout",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_inventory",
+      "label": "Show real low-stock quantity",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "inventory_threshold",
+      "label": "Low-stock threshold",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "serving",
+      "label": "Serving size (connect product metafield)"
+    },
+    {
+      "type": "text",
+      "id": "servings",
+      "label": "Servings per pack (connect product metafield)"
+    },
+    {
+      "type": "text",
+      "id": "format",
+      "label": "Pack format (connect product metafield)"
+    },
+    {
+      "type": "text",
+      "id": "allergen_note",
+      "label": "Label / allergen note (connect product metafield)"
+    },
+    {
+      "type": "page",
+      "id": "subscription_page",
+      "label": "Actual subscription terms page"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "accordion",
+      "name": "Product detail",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Details & care"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Page (overrides content)"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
