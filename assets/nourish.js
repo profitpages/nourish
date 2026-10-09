@@ -1,3 +1,4 @@
+var __ppt=function(k,f){var s=window.PPThemeStrings;return(s&&s[k])||f};
 /* Native Shopify selling plans and an accessible product gallery. */
 (() => {
   const initialized = new WeakSet();
@@ -47,7 +48,7 @@
     }
     const unavailable = !variant.available || (variant.required && !plan);
     const button = section.querySelector('[data-add-button]');
-    button.disabled = unavailable;button.textContent = unavailable ? (!variant.available ? 'Sold out' : 'Purchase option unavailable') : 'Add to cart';
+    button.disabled = unavailable;button.textContent = unavailable ? (!variant.available ? __ppt('sold_out','Sold out') : __ppt('purchase_unavailable','Purchase option unavailable')) : __ppt('add_to_cart','Add to cart');
     const sticky = wrapper.querySelector('[data-sticky-purchase]');
     if (sticky) {
       sticky.querySelector('[data-sticky-price]').textContent = plan?.price || variant.price;

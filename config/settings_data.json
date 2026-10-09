@@ -1,6 +1,5 @@
 {
   "current": {
-    "brand_name": "Nourish & Co.",
     "color_background": "#fbf8ef",
     "color_text": "#193d30",
     "color_accent": "#a64f32",
@@ -18,8 +17,7 @@
       "color_text": "#193d30",
       "color_accent": "#a64f32",
       "color_surface": "#eaf0e4",
-      "color_border": "#d7dcd1",
-      "brand_name": "Nourish & Co."
+      "color_border": "#d7dcd1"
     }
   }
 }
