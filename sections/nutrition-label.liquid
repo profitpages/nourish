@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Nutrition label",
+  "name": "t:sections.nutrition-label.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.nutrition-label.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.nutrition-label.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.nutrition-label.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.nutrition-label.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.nutrition-label.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.nutrition-label.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,73 +48,73 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.nutrition-label.settings.eyebrow.label",
       "default": "THE DETAILS MATTER"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.nutrition-label.settings.heading.label",
       "default": "Read the label. Know your serving."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.nutrition-label.settings.intro.label"
     },
     {
       "type": "text",
       "id": "title",
-      "label": "Label title",
+      "label": "t:sections.nutrition-label.settings.title.label",
       "default": "Product label details"
     },
     {
       "type": "text",
       "id": "serving",
-      "label": "Serving size"
+      "label": "t:sections.nutrition-label.settings.serving.label"
     },
     {
       "type": "text",
       "id": "container",
-      "label": "Servings per container"
+      "label": "t:sections.nutrition-label.settings.container.label"
     },
     {
       "type": "text",
       "id": "nutrient_label",
-      "label": "First column",
+      "label": "t:sections.nutrition-label.settings.nutrient_label.label",
       "default": "Nutrient / ingredient"
     },
     {
       "type": "text",
       "id": "amount_label",
-      "label": "Second column",
+      "label": "t:sections.nutrition-label.settings.amount_label.label",
       "default": "Per serving"
     },
     {
       "type": "text",
       "id": "reference_label",
-      "label": "Third column",
+      "label": "t:sections.nutrition-label.settings.reference_label.label",
       "default": "Reference value"
     },
     {
       "type": "image_picker",
       "id": "label_image",
-      "label": "Actual packaging label"
+      "label": "t:sections.nutrition-label.settings.label_image.label"
     },
     {
       "type": "richtext",
       "id": "context",
-      "label": "Label context / source"
+      "label": "t:sections.nutrition-label.settings.context.label"
     },
     {
       "type": "richtext",
       "id": "footnote",
-      "label": "Approved label footnote"
+      "label": "t:sections.nutrition-label.settings.footnote.label"
     }
   ],
   "presets": [
     {
-      "name": "Nutrition label",
+      "name": "t:sections.nutrition-label.presets.presets__1.name",
       "blocks": [
         {
           "type": "nutrient"
@@ -143,22 +143,22 @@
   "blocks": [
     {
       "type": "nutrient",
-      "name": "Label row",
+      "name": "t:sections.nutrition-label.blocks.nutrient.name",
       "settings": [
         {
           "type": "text",
           "id": "name",
-          "label": "Nutrient / ingredient"
+          "label": "t:sections.nutrition-label.blocks.nutrient.settings.name.label"
         },
         {
           "type": "text",
           "id": "amount",
-          "label": "Amount with units"
+          "label": "t:sections.nutrition-label.blocks.nutrient.settings.amount.label"
         },
         {
           "type": "text",
           "id": "reference",
-          "label": "Reference value / daily value"
+          "label": "t:sections.nutrition-label.blocks.nutrient.settings.reference.label"
         }
       ]
     }

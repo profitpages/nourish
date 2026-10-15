@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Recipe ideas",
+  "name": "t:sections.recipe-ideas.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.recipe-ideas.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.recipe-ideas.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.recipe-ideas.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.recipe-ideas.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.recipe-ideas.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.recipe-ideas.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,30 +48,30 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.recipe-ideas.settings.eyebrow.label",
       "default": "MAKE IT PART OF YOUR DAY"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.recipe-ideas.settings.heading.label",
       "default": "A few ideas for your everyday ritual."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.recipe-ideas.settings.intro.label"
     },
     {
       "type": "text",
       "id": "details_label",
-      "label": "Recipe disclosure label",
+      "label": "t:sections.recipe-ideas.settings.details_label.label",
       "default": "See the recipe"
     }
   ],
   "presets": [
     {
-      "name": "Recipe ideas",
+      "name": "t:sections.recipe-ideas.presets.presets__1.name",
       "blocks": [
         {
           "type": "recipe"
@@ -94,47 +94,47 @@
   "blocks": [
     {
       "type": "recipe",
-      "name": "Recipe",
+      "name": "t:sections.recipe-ideas.blocks.recipe.name",
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Recipe image"
+          "label": "t:sections.recipe-ideas.blocks.recipe.settings.image.label"
         },
         {
           "type": "text",
           "id": "title",
-          "label": "Recipe title"
+          "label": "t:sections.recipe-ideas.blocks.recipe.settings.title.label"
         },
         {
           "type": "text",
           "id": "time",
-          "label": "Preparation time"
+          "label": "t:sections.recipe-ideas.blocks.recipe.settings.time.label"
         },
         {
           "type": "text",
           "id": "servings",
-          "label": "Servings"
+          "label": "t:sections.recipe-ideas.blocks.recipe.settings.servings.label"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "Introduction"
+          "label": "t:sections.recipe-ideas.blocks.recipe.settings.text.label"
         },
         {
           "type": "richtext",
           "id": "ingredients",
-          "label": "Ingredients"
+          "label": "t:sections.recipe-ideas.blocks.recipe.settings.ingredients.label"
         },
         {
           "type": "richtext",
           "id": "steps",
-          "label": "Approved preparation steps"
+          "label": "t:sections.recipe-ideas.blocks.recipe.settings.steps.label"
         },
         {
           "type": "page",
           "id": "page",
-          "label": "Full recipe page"
+          "label": "t:sections.recipe-ideas.blocks.recipe.settings.page.label"
         }
       ]
     }

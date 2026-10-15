@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Preparation guide",
+  "name": "t:sections.preparation-guide.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.preparation-guide.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.preparation-guide.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.preparation-guide.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.preparation-guide.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.preparation-guide.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.preparation-guide.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,39 +48,39 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.preparation-guide.settings.eyebrow.label",
       "default": "YOUR DAILY PREPARATION"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.preparation-guide.settings.heading.label",
       "default": "A simple way to make it yours."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.preparation-guide.settings.intro.label"
     },
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Preparation photograph"
+      "label": "t:sections.preparation-guide.settings.image.label"
     },
     {
       "type": "text",
       "id": "alt",
-      "label": "Image description"
+      "label": "t:sections.preparation-guide.settings.alt.label"
     },
     {
       "type": "richtext",
       "id": "note",
-      "label": "Approved preparation note"
+      "label": "t:sections.preparation-guide.settings.note.label"
     }
   ],
   "presets": [
     {
-      "name": "Preparation guide",
+      "name": "t:sections.preparation-guide.presets.presets__1.name",
       "blocks": [
         {
           "type": "step"
@@ -103,17 +103,17 @@
   "blocks": [
     {
       "type": "step",
-      "name": "Preparation step",
+      "name": "t:sections.preparation-guide.blocks.step.name",
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Step title"
+          "label": "t:sections.preparation-guide.blocks.step.settings.title.label"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "Label-approved instructions"
+          "label": "t:sections.preparation-guide.blocks.step.settings.text.label"
         }
       ]
     }

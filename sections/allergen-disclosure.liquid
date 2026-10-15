@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Suitability and allergens",
+  "name": "t:sections.allergen-disclosure.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.allergen-disclosure.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.allergen-disclosure.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.allergen-disclosure.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.allergen-disclosure.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.allergen-disclosure.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.allergen-disclosure.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,67 +48,67 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.allergen-disclosure.settings.eyebrow.label",
       "default": "CHECK WHAT MATTERS TO YOU"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.allergen-disclosure.settings.heading.label",
       "default": "Ingredients and suitability, clearly."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.allergen-disclosure.settings.intro.label"
     },
     {
       "type": "richtext",
       "id": "ingredients",
-      "label": "Full ingredient list"
+      "label": "t:sections.allergen-disclosure.settings.ingredients.label"
     },
     {
       "type": "text",
       "id": "allergen_title",
-      "label": "Allergen heading",
+      "label": "t:sections.allergen-disclosure.settings.allergen_title.label",
       "default": "Allergen information"
     },
     {
       "type": "richtext",
       "id": "allergens",
-      "label": "Approved allergen information"
+      "label": "t:sections.allergen-disclosure.settings.allergens.label"
     },
     {
       "type": "text",
       "id": "suitability_title",
-      "label": "Suitability heading",
+      "label": "t:sections.allergen-disclosure.settings.suitability_title.label",
       "default": "Suitability"
     },
     {
       "type": "richtext",
       "id": "suitability",
-      "label": "Label-approved suitability"
+      "label": "t:sections.allergen-disclosure.settings.suitability.label"
     },
     {
       "type": "text",
       "id": "advisory_title",
-      "label": "Advisory heading",
+      "label": "t:sections.allergen-disclosure.settings.advisory_title.label",
       "default": "Before you choose"
     },
     {
       "type": "richtext",
       "id": "advisory",
-      "label": "Approved caution / advisory"
+      "label": "t:sections.allergen-disclosure.settings.advisory.label"
     },
     {
       "type": "page",
       "id": "page",
-      "label": "Full product information page"
+      "label": "t:sections.allergen-disclosure.settings.page.label"
     }
   ],
   "presets": [
     {
-      "name": "Suitability and allergens"
+      "name": "t:sections.allergen-disclosure.presets.presets__1.name"
     }
   ],
   "disabled_on": {

@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Daily ritual timeline",
+  "name": "t:sections.daily-ritual.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.daily-ritual.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.daily-ritual.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.daily-ritual.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.daily-ritual.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.daily-ritual.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.daily-ritual.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,29 +48,29 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.daily-ritual.settings.eyebrow.label",
       "default": "BUILD YOUR RHYTHM"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.daily-ritual.settings.heading.label",
       "default": "Small rituals. Room for real life."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.daily-ritual.settings.intro.label"
     },
     {
       "type": "richtext",
       "id": "note",
-      "label": "Routine / direction note"
+      "label": "t:sections.daily-ritual.settings.note.label"
     }
   ],
   "presets": [
     {
-      "name": "Daily ritual timeline",
+      "name": "t:sections.daily-ritual.presets.presets__1.name",
       "blocks": [
         {
           "type": "moment",
@@ -105,27 +105,27 @@
   "blocks": [
     {
       "type": "moment",
-      "name": "Routine moment",
+      "name": "t:sections.daily-ritual.blocks.moment.name",
       "settings": [
         {
           "type": "text",
           "id": "time",
-          "label": "Time / moment label"
+          "label": "t:sections.daily-ritual.blocks.moment.settings.time.label"
         },
         {
           "type": "text",
           "id": "title",
-          "label": "Title"
+          "label": "t:sections.daily-ritual.blocks.moment.settings.title.label"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "Approved routine description"
+          "label": "t:sections.daily-ritual.blocks.moment.settings.text.label"
         },
         {
           "type": "product",
           "id": "product",
-          "label": "Optional product"
+          "label": "t:sections.daily-ritual.blocks.moment.settings.product.label"
         }
       ]
     }

@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Educator profiles",
+  "name": "t:sections.educator-profiles.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.educator-profiles.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.educator-profiles.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.educator-profiles.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.educator-profiles.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.educator-profiles.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.educator-profiles.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,29 +48,29 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.educator-profiles.settings.eyebrow.label",
       "default": "A THOUGHTFUL POINT OF VIEW"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.educator-profiles.settings.heading.label",
       "default": "Meet the people behind our education."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.educator-profiles.settings.intro.label"
     },
     {
       "type": "richtext",
       "id": "note",
-      "label": "Educational content context"
+      "label": "t:sections.educator-profiles.settings.note.label"
     }
   ],
   "presets": [
     {
-      "name": "Educator profiles",
+      "name": "t:sections.educator-profiles.presets.presets__1.name",
       "blocks": [
         {
           "type": "educator"
@@ -90,37 +90,37 @@
   "blocks": [
     {
       "type": "educator",
-      "name": "Educator",
+      "name": "t:sections.educator-profiles.blocks.educator.name",
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Approved portrait"
+          "label": "t:sections.educator-profiles.blocks.educator.settings.image.label"
         },
         {
           "type": "text",
           "id": "name",
-          "label": "Actual educator name"
+          "label": "t:sections.educator-profiles.blocks.educator.settings.name.label"
         },
         {
           "type": "text",
           "id": "credentials",
-          "label": "Verified credentials / role"
+          "label": "t:sections.educator-profiles.blocks.educator.settings.credentials.label"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "Biography / contribution"
+          "label": "t:sections.educator-profiles.blocks.educator.settings.text.label"
         },
         {
           "type": "url",
           "id": "url",
-          "label": "Profile / credentials source"
+          "label": "t:sections.educator-profiles.blocks.educator.settings.url.label"
         },
         {
           "type": "text",
           "id": "label",
-          "label": "Link label",
+          "label": "t:sections.educator-profiles.blocks.educator.settings.label.label",
           "default": "Meet the educator"
         }
       ]

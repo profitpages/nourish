@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Subscription guide",
+  "name": "t:sections.subscription-guide.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.subscription-guide.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.subscription-guide.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.subscription-guide.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.subscription-guide.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.subscription-guide.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.subscription-guide.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,51 +48,51 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.subscription-guide.settings.eyebrow.label",
       "default": "YOUR RHYTHM, YOUR CHOICE"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.subscription-guide.settings.heading.label",
       "default": "Your essentials. Your delivery schedule."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.subscription-guide.settings.intro.label"
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "Actual subscription explanation"
+      "label": "t:sections.subscription-guide.settings.text.label"
     },
     {
       "type": "page",
       "id": "page",
-      "label": "Subscription terms page"
+      "label": "t:sections.subscription-guide.settings.page.label"
     },
     {
       "type": "text",
       "id": "label",
-      "label": "Policy link label",
+      "label": "t:sections.subscription-guide.settings.label.label",
       "default": "Read subscription terms"
     },
     {
       "type": "product",
       "id": "product",
-      "label": "Product with actual selling plans"
+      "label": "t:sections.subscription-guide.settings.product.label"
     },
     {
       "type": "text",
       "id": "product_label",
-      "label": "Product link label",
+      "label": "t:sections.subscription-guide.settings.product_label.label",
       "default": "Explore purchase options"
     }
   ],
   "presets": [
     {
-      "name": "Subscription guide",
+      "name": "t:sections.subscription-guide.presets.presets__1.name",
       "blocks": [
         {
           "type": "detail",
@@ -124,17 +124,17 @@
   "blocks": [
     {
       "type": "detail",
-      "name": "Subscription detail",
+      "name": "t:sections.subscription-guide.blocks.detail.name",
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Title"
+          "label": "t:sections.subscription-guide.blocks.detail.settings.title.label"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "Actual service terms"
+          "label": "t:sections.subscription-guide.blocks.detail.settings.text.label"
         }
       ]
     }

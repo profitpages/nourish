@@ -1,63 +1,63 @@
 <section class="nourish-hero container"><div class="nourish-hero-box"><div class="nourish-hero-copy"><span class="eyebrow">{{ section.settings.eyebrow | escape }}</span><h1>{{ section.settings.heading | escape }}</h1><div class="rte">{{ section.settings.text }}</div><div class="hero-actions"><a class="btn" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.label | escape }} {% render 'icon', name: 'arrow' %}</a><a class="btn btn-outline" href="{{ section.settings.secondary_link | default: routes.collections_url }}">{{ section.settings.secondary_label | escape }}</a></div>{% if section.settings.note != blank %}<p class="hero-small">{{ section.settings.note | escape }}</p>{% endif %}</div><div class="nourish-hero-image">{% if section.settings.image %}{{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400,700,1000,1400', sizes: '(min-width: 750px) 50vw, 100vw' }}{% else %}{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-art' }}{% endif %}<span class="hero-stamp">{{ 'theme.the_daily_ritual' | t }} <span>{{ 'theme.simple_ingredients_clear_purpose' | t }}</span></span></div></div></section>
 {% schema %}
 {
-  "name": "Daily nourishment hero",
+  "name": "t:sections.hero.name",
   "settings": [
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.hero.settings.eyebrow.label",
       "default": "DAILY NOURISHMENT, MADE SIMPLE"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.hero.settings.heading.label",
       "default": "Feel good in your everyday rhythm."
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "Text",
+      "label": "t:sections.hero.settings.text.label",
       "default": "<p>Thoughtfully chosen nutrition essentials for the moments that make up your day. Find a little more room for your daily ritual.</p>"
     },
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Hero image"
+      "label": "t:sections.hero.settings.image.label"
     },
     {
       "type": "url",
       "id": "link",
-      "label": "Primary link"
+      "label": "t:sections.hero.settings.link.label"
     },
     {
       "type": "text",
       "id": "label",
-      "label": "Primary label",
+      "label": "t:sections.hero.settings.label.label",
       "default": "Shop daily essentials"
     },
     {
       "type": "url",
       "id": "secondary_link",
-      "label": "Secondary link"
+      "label": "t:sections.hero.settings.secondary_link.label"
     },
     {
       "type": "text",
       "id": "secondary_label",
-      "label": "Secondary label",
+      "label": "t:sections.hero.settings.secondary_label.label",
       "default": "Find your routine"
     },
     {
       "type": "text",
       "id": "note",
-      "label": "Optional verified service note",
+      "label": "t:sections.hero.settings.note.label",
       "default": "A considered approach to everyday nourishment."
     }
   ],
   "presets": [
     {
-      "name": "Daily nourishment hero"
+      "name": "t:sections.hero.presets.presets__1.name"
     }
   ],
   "disabled_on": {

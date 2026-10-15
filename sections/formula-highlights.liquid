@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Formula highlights",
+  "name": "t:sections.formula-highlights.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.formula-highlights.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.formula-highlights.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.formula-highlights.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.formula-highlights.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.formula-highlights.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.formula-highlights.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,24 +48,24 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.formula-highlights.settings.eyebrow.label",
       "default": "A CONSIDERED FORMULA"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.formula-highlights.settings.heading.label",
       "default": "Thoughtful details. Plain language."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.formula-highlights.settings.intro.label"
     }
   ],
   "presets": [
     {
-      "name": "Formula highlights",
+      "name": "t:sections.formula-highlights.presets.presets__1.name",
       "blocks": [
         {
           "type": "highlight"
@@ -91,27 +91,27 @@
   "blocks": [
     {
       "type": "highlight",
-      "name": "Formula detail",
+      "name": "t:sections.formula-highlights.blocks.highlight.name",
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Title"
+          "label": "t:sections.formula-highlights.blocks.highlight.settings.title.label"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "Approved product detail"
+          "label": "t:sections.formula-highlights.blocks.highlight.settings.text.label"
         },
         {
           "type": "url",
           "id": "source",
-          "label": "Optional evidence source"
+          "label": "t:sections.formula-highlights.blocks.highlight.settings.source.label"
         },
         {
           "type": "text",
           "id": "label",
-          "label": "Source label",
+          "label": "t:sections.formula-highlights.blocks.highlight.settings.label.label",
           "default": "Read the supporting details"
         }
       ]

@@ -3,24 +3,24 @@
 {% endif %}
 {% schema %}
 {
-  "name": "Dietary collections",
+  "name": "t:sections.dietary-collections.name",
   "settings": [
     {
       "type": "select",
       "id": "palette",
-      "label": "Palette",
+      "label": "t:sections.dietary-collections.settings.palette.label",
       "options": [
         {
           "value": "paper",
-          "label": "Warm cream"
+          "label": "t:sections.dietary-collections.settings.palette.options__1.label"
         },
         {
           "value": "stone",
-          "label": "Soft sage"
+          "label": "t:sections.dietary-collections.settings.palette.options__2.label"
         },
         {
           "value": "ink",
-          "label": "Forest green"
+          "label": "t:sections.dietary-collections.settings.palette.options__3.label"
         }
       ],
       "default": "paper"
@@ -28,7 +28,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top spacing",
+      "label": "t:sections.dietary-collections.settings.padding_top.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -38,7 +38,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom spacing",
+      "label": "t:sections.dietary-collections.settings.padding_bottom.label",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -48,35 +48,35 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "t:sections.dietary-collections.settings.eyebrow.label",
       "default": "EXPLORE YOUR PREFERENCES"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.dietary-collections.settings.heading.label",
       "default": "Find the details that matter to you."
     },
     {
       "type": "richtext",
       "id": "intro",
-      "label": "Introduction"
+      "label": "t:sections.dietary-collections.settings.intro.label"
     },
     {
       "type": "text",
       "id": "label",
-      "label": "Collection link label",
+      "label": "t:sections.dietary-collections.settings.label.label",
       "default": "Explore the collection"
     },
     {
       "type": "richtext",
       "id": "note",
-      "label": "Dietary claim context"
+      "label": "t:sections.dietary-collections.settings.note.label"
     }
   ],
   "presets": [
     {
-      "name": "Shop by dietary preference",
+      "name": "t:sections.dietary-collections.presets.presets__1.name",
       "blocks": [
         {
           "type": "preference"
@@ -102,22 +102,22 @@
   "blocks": [
     {
       "type": "preference",
-      "name": "Dietary collection",
+      "name": "t:sections.dietary-collections.blocks.preference.name",
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Preference title"
+          "label": "t:sections.dietary-collections.blocks.preference.settings.title.label"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "Verified label criteria"
+          "label": "t:sections.dietary-collections.blocks.preference.settings.text.label"
         },
         {
           "type": "collection",
           "id": "collection",
-          "label": "Matching actual collection"
+          "label": "t:sections.dietary-collections.blocks.preference.settings.collection.label"
         }
       ]
     }
